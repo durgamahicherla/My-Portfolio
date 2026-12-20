@@ -1,0 +1,29 @@
+<section id="skills" appReveal>
+  <p class="eyebrow" appScramble>Skills</p>
+  <h2 class="section-heading">What I <span class="outline">work with</span></h2>
+  <p class="lead">Everything below is something I have used in a project or am learning right now.</p>
+
+  <div class="marquee">
+    <div class="track">
+      <span class="word" *ngFor="let m of marqueeItems">{{ m }} <i>✦</i></span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" *ngFor="let group of skillGroups; let i = index" appReveal [revealDelay]="i * 120" appSpotlight>
+      <div class="head">
+        <span class="icon">{{ group.icon }}</span>
+        <div>
+          <h3>{{ group.title }}</h3>
+          <p>{{ group.subtitle }}</p>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag" *ngFor="let item of group.items" [class.learning]="item.learning">
+          {{ item.name }}
+          <em *ngIf="item.learning">learning</em>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

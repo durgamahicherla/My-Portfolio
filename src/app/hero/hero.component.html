@@ -1,0 +1,29 @@
+<section id="home" class="hero">
+  <div class="content">
+    <span class="badge"><span class="dot"></span>Open to fresher roles</span>
+    <h1>{{ firstName }} <span class="outline">{{ lastName }}</span></h1>
+    <h2>I'm a <span class="typed">{{ typed }}</span><span class="cursor">|</span></h2>
+    <p class="intro">{{ intro }}</p>
+    <div class="buttons">
+       <a href="#projects" class="btn" appMagnetic>See my projects</a>
+<a href="https://github.com/durgamahicherla"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn outline-btn"
+   appMagnetic>
+   GitHub
+</a>
+<a href="https://www.linkedin.com/in/durga-mahicherla/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn outline-btn"
+   appMagnetic>
+   LinkedIn
+</a>
+    </div>
+    <p class="stack"><b>Backend:</b> Java, Spring Boot, JPA &nbsp; <b>Frontend:</b> Angular, TypeScript , React &nbsp; <b>DB:</b> MySQL</p>
+  </div>
+  <div class="photo">
+    <img [src]="photo" alt="Profile photo" />
+  </div>
+</section>

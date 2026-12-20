@@ -1,1 +1,49 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #140f1a;        /* deep plum-black */
+  --surface: #1d1626;
+  --border: #33283f;
+  --text: #f3eef7;
+  --muted: #b3a6c2;
+  --accent: #cfa3d6;    /* soft orchid */
+  --accent-2: #e0a1b8;  /* dusty rose */
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+html { scroll-behavior: smooth; }
+a { text-decoration: none; }
+section { padding: 80px 8%; scroll-margin-top: 70px; }
+
+@media (max-width: 600px) {
+  section { padding: 60px 6%; }
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(32px); }
+.reveal.visible { opacity: 1; transform: none;
+  animation: rise 0.8s ease backwards; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+
+/* Outline heading word fills with colour when section appears */
+.eyebrow { color: var(--accent); font-weight: 600; font-size: 0.85rem;
+  letter-spacing: 0.25em; text-transform: uppercase; margin: 0 0 12px; }
+.section-heading { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700;
+  line-height: 1.1; margin: 0 0 32px; color: var(--text); }
+.outline { color: transparent; -webkit-text-stroke: 2px var(--text); }
+.section-heading .outline { transition: color 0.9s ease 0.35s, -webkit-text-stroke-color 0.9s ease 0.35s; }
+.visible .section-heading .outline { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+
+/* Card spotlight (light follows mouse) */
+.spot { position: relative; overflow: hidden; }
+.spot::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(207, 163, 214, 0.14), transparent 45%); }
+.spot:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .reveal.visible { animation: none; }
+}

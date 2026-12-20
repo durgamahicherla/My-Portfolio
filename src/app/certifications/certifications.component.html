@@ -1,0 +1,26 @@
+<section id="certifications" appReveal>
+  <p class="eyebrow" appScramble>Certifications</p>
+  <h2 class="section-heading">Proof of <span class="outline">learning</span></h2>
+  <div class="cert" *ngFor="let c of certificates; let i = index" (click)="open(c)" appReveal [revealDelay]="i * 100" appSpotlight></div>
+
+  <div class="grid">
+    <div class="cert" *ngFor="let c of certificates" (click)="open(c)">
+      <div class="thumb">
+        <img *ngIf="c.image" [src]="c.image" [alt]="c.title" />
+        <span *ngIf="!c.image" class="placeholder">🎓</span>
+      </div>
+      <div class="info">
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.issuer }}</p>
+        <small>{{ c.date }}</small>
+        <a *ngIf="c.link" [href]="c.link" target="_blank" rel="noopener"
+           (click)="$event.stopPropagation()">Verify →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" *ngIf="selected" (click)="close()">
+    <button class="close" (click)="close()" aria-label="Close">✕</button>
+    <img [src]="selected.image" [alt]="selected.title" (click)="$event.stopPropagation()" />
+  </div>
+</section>

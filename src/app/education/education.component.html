@@ -1,0 +1,205 @@
+<section id="education" appReveal>
+  <p class="eyebrow" appScramble>My Academic Journey</p>
+
+  <h2 class="section-heading">
+    Education &amp; <span class="outline">Learning</span>
+  </h2>
+
+  <div class="timeline">
+    <div
+      class="item"
+      *ngFor="let e of items; let i = index; let last = last"
+      #itemEl
+      [attr.data-index]="i"
+      appSpotlight
+    >
+      <span
+        class="marker"
+        [class.on]="shown[i]"
+        [style.transition-delay.s]="i > 0 ? 0.5 : 0"
+      ></span>
+
+      <!-- line from this marker down to the next marker -->
+      <div class="line" *ngIf="!last">
+        <span class="line-fill" [class.on]="shown[i + 1]"></span>
+      </div>
+
+      <div
+        class="education-card"
+        [class.in]="shown[i]"
+        [style.animation-delay.s]="i > 0 ? 0.6 : 0.1"
+      >
+        <!-- top row -->
+        <div class="card-top">
+          <span class="period">{{ e.period }}</span>
+
+          <span class="pill" *ngIf="e.current">
+            <span class="status-dot"></span>
+            Present
+          </span>
+
+          <span class="tag" *ngIf="e.badge">{{ e.badge }}</span>
+        </div>
+
+        <h3>{{ e.title }}</h3>
+        <p class="institute">{{ e.institute }}</p>
+
+        <!-- CGPA + year progress (B.Tech) -->
+        <div class="cgpa-row" *ngIf="e.cgpa">
+          <div class="cgpa-block">
+            <span class="score-label">CGPA</span>
+            <span class="cgpa">{{ e.cgpa }}</span>
+          </div>
+
+          <div class="year-progress" *ngIf="e.year">
+            <span class="year-label">
+              Currently in year {{ e.year.current }} of {{ e.year.total }}
+            </span>
+            <div
+              class="segments"
+              role="progressbar"
+              aria-label="Degree progress"
+              aria-valuemin="1"
+              [attr.aria-valuemax]="e.year.total"
+              [attr.aria-valuenow]="e.year.current"
+            >
+              <span
+                class="seg"
+                *ngFor="let s of segs(e.year.total); let n = index"
+                [class.done]="n + 1 < e.year.current"
+                [class.now]="n + 1 === e.year.current"
+                [style.transition-delay.s]="0.5 + n * 0.2"
+              ></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- simple score (Intermediate / SSC) -->
+        <div class="score-box" *ngIf="e.score && !e.cgpa">
+          <span class="score-label">Academic Performance</span>
+          <span class="score">{{ e.score }}</span>
+        </div>
+
+        <!-- Achievements -->
+        <div class="block" *ngIf="e.achievements?.length">
+          <h4 class="block-title">Achievements</h4>
+
+          <div class="cert-grid">
+            <div class="cert-card" *ngFor="let a of e.achievements">
+              <button type="button" class="cert-open" (click)="open(a)">
+                <div class="cert-thumb">
+                  <img
+                    *ngIf="a.image"
+                    [src]="a.image"
+                    [alt]="a.title"
+                    loading="lazy"
+                    (error)="a.image = undefined"
+                  />
+                  <span class="thumb-fallback" *ngIf="!a.image">🏆</span>
+                </div>
+                <div class="cert-info">
+                  <strong>{{ a.title }}</strong>
+                  <span>{{ a.date }}</span>
+                </div>
+              </button>
+              <a
+                class="verify"
+                *ngIf="a.verifyUrl"
+                [href]="a.verifyUrl"
+                target="_blank"
+                rel="noopener"
+                >Verify ↗</a
+              >
+            </div>
+          </div>
+
+          <p class="block-note" *ngIf="e.achievementNote">
+            {{ e.achievementNote }}
+          </p>
+        </div>
+
+        <!-- What I learned (skills) -->
+        <div class="block" *ngIf="e.skills?.length">
+          <h4 class="block-title">What I learned</h4>
+
+          <div class="chips">
+            <span
+              class="chip"
+              *ngFor="let s of e.skills"
+              [class.learning]="s.learning"
+            >
+              {{ s.name }}
+              <em class="chip-tag" *ngIf="s.learning">learning</em>
+            </span>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="block" *ngIf="e.certs?.length">
+          <h4 class="block-title">Certifications ({{ e.certs?.length }})</h4>
+          <p class="block-note top" *ngIf="e.certNote">{{ e.certNote }}</p>
+
+          <div class="cert-grid">
+            <div class="cert-card" *ngFor="let c of e.certs">
+              <button type="button" class="cert-open" (click)="open(c)">
+                <div class="cert-thumb">
+                  <img
+                    *ngIf="c.image"
+                    [src]="c.image"
+                    [alt]="c.title"
+                    loading="lazy"
+                    (error)="c.image = undefined"
+                  />
+                  <span class="thumb-fallback" *ngIf="!c.image">🎓</span>
+                </div>
+                <div class="cert-info">
+                  <strong>{{ c.title }}</strong>
+                  <span>{{ c.date }}</span>
+                </div>
+              </button>
+              <a
+                class="verify"
+                *ngIf="c.verifyUrl"
+                [href]="c.verifyUrl"
+                target="_blank"
+                rel="noopener"
+                >Verify ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certificate lightbox (outside the section so animations can't affect it) -->
+<div
+  class="lightbox"
+  *ngIf="selected"
+  (click)="close()"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="selected.title"
+>
+  <div class="lightbox-inner" (click)="$event.stopPropagation()">
+    <button
+      type="button"
+      class="lightbox-close"
+      (click)="close()"
+      aria-label="Close"
+    >
+      ✕
+    </button>
+    <img [src]="selected.image" [alt]="selected.title" />
+    <p class="lightbox-title">{{ selected.title }} · {{ selected.date }}</p>
+    <a
+      *ngIf="selected.verifyUrl"
+      class="verify"
+      [href]="selected.verifyUrl"
+      target="_blank"
+      rel="noopener"
+      >Verify ↗</a
+    >
+  </div>
+</div>

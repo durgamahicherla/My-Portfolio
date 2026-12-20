@@ -1,0 +1,32 @@
+<section id="projects" appReveal>
+  <p class="eyebrow" appScramble>Selected work</p>
+  <h2 class="section-heading">Things I have <span class="outline">built</span></h2>
+  <article class="card" *ngFor="let p of projects; let i = index" appReveal [revealDelay]="i * 120" appSpotlight appTilt></article>
+
+  <div class="grid">
+    <article class="card" *ngFor="let p of projects; let i = index">
+      <div class="banner">
+        <img
+  [src]="p.image"
+  [alt]="p.title + ' project screenshot'"
+  class="project-image"
+/>
+        <span class="badge">{{ p.badge }}</span>
+        <span class="num">{{ i + 1 | number:'2.0-0' }}</span>
+        <span class="icon">{{ p.icon }}</span>
+      </div>
+      <div class="body">
+        
+        <h3>{{ p.title }}</h3>
+        <p class="desc">{{ p.description }}</p>
+        <div class="tags">
+          <span class="tag" *ngFor="let t of p.techStack">{{ t }}</span>
+        </div>
+        <div class="links">
+          <a *ngIf="p.live" [href]="p.live" target="_blank" rel="noopener" class="btn">Live demo</a>
+          <a [href]="p.github" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

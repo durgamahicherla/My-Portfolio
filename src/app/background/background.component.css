@@ -1,0 +1,28 @@
+:host { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.22;
+  animation: float 20s ease-in-out infinite alternate; }
+.orb1 { width: 420px; height: 420px; top: -120px; left: -100px; background: var(--accent); }
+.orb2 { width: 380px; height: 380px; bottom: -120px; right: -80px; background: var(--accent-2); animation-delay: -8s; }
+@keyframes float { from { transform: translate(0, 0); } to { transform: translate(60px, 40px); } }
+
+.glow { position: absolute; top: 0; left: 0; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(207, 163, 214, 0.10), transparent 60%);
+  transform: translate(-600px, -600px); will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+.aurora { position: absolute; left: 50%; top: -35%; width: 120vmax; height: 120vmax; margin-left: -60vmax;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(207, 163, 214, 0.18) 70deg,
+    transparent 140deg, rgba(224, 161, 184, 0.14) 220deg, transparent 300deg);
+  filter: blur(80px); will-change: transform; animation: spin 45s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.grid-bg { position: absolute; inset: 0; opacity: 0.35;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 70%); }
+
+@media (prefers-reduced-motion: reduce) { .aurora { animation: none; } }

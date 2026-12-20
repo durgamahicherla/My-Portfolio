@@ -1,0 +1,15 @@
+<section id="about" appReveal>
+  <p class="eyebrow" appScramble>About</p>
+  <h2 class="section-heading">A little <span class="outline">about me</span></h2>
+
+  <p class="statement" #block>
+    <span class="w" *ngFor="let w of words; let i = index" [class.lit]="i < lit">{{ w }}</span>
+  </p>
+
+  <div class="facts">
+    <div class="fact" *ngFor="let f of facts; let i = index" appReveal [revealDelay]="i * 120" appSpotlight>
+      <div class="num"><span [appCountUp]="f.value" [decimals]="f.decimals">0</span>{{ f.suffix }}</div>
+      <div class="label">{{ f.label }}</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+.statement { font-size: clamp(1.3rem, 3vw, 2.1rem); line-height: 1.55; font-weight: 600;
+  max-width: 900px; margin: 0 0 48px; }
+.w { display: inline-block; margin-right: 0.28em; color: var(--muted); opacity: 0.35;
+  transition: opacity 0.3s ease, color 0.3s ease; }
+.w.lit { opacity: 1; color: var(--text); }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 900px; }
+.fact { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 24px; transition: 0.25s; }
+.fact:hover { border-color: var(--accent); transform: translateY(-4px); }
+.num { font-size: 2.8rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.label { color: var(--muted); margin-top: 10px; font-size: 0.92rem; }
+
+@media (prefers-reduced-motion: reduce) { .w { opacity: 1; color: var(--text); transition: none; } }

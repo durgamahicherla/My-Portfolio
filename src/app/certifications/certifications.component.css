@@ -1,0 +1,19 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.cert { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  overflow: hidden; cursor: pointer; transition: 0.25s; }
+.cert:hover { border-color: var(--accent); transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(207, 163, 214, 0.12); }
+.thumb { height: 170px; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.placeholder { font-size: 3rem; }
+.info { padding: 16px 18px 20px; }
+h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.info p { color: var(--muted); margin: 0 0 4px; font-size: 0.9rem; }
+small { color: var(--muted); }
+.info a { display: block; margin-top: 10px; color: var(--accent); font-weight: 500; }
+
+.overlay { position: fixed; inset: 0; background: rgba(10, 7, 14, 0.9); z-index: 50;
+  display: flex; align-items: center; justify-content: center; padding: 24px; }
+.overlay img { max-width: 100%; max-height: 90vh; border-radius: 10px; }
+.close { position: absolute; top: 20px; right: 24px; background: none; border: none;
+  color: var(--text); font-size: 1.8rem; cursor: pointer; }

@@ -1,0 +1,12 @@
+<nav class="nav">
+  <a href="#home" class="logo">Durga Mahicherla</a>
+  <button class="menu-btn" (click)="toggle()" aria-label="Toggle menu">
+    {{ menuOpen ? '✕' : '☰' }}
+  </button>
+  <ul [class.open]="menuOpen">
+   <li *ngFor="let link of links">
+  <a [href]="'#' + link.id" [class.active]="activeId === link.id" (click)="close()">{{ link.label }}</a>
+</li>
+  </ul>
+  <div class="progress" [style.width.%]="progress"></div>
+</nav>

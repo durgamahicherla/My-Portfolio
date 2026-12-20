@@ -1,0 +1,50 @@
+<section id="contact" appReveal>
+  <h2 class="section-title" appScramble>Contact</h2>
+
+  <div class="wrapper">
+    <div class="info">
+  <p>Open to Java Full Stack Developer opportunities. Have a role, a project or a question? Send a message and I will get back to you.</p>
+  <span class="label">Email</span>
+  <strong class="email">{{ email }}</strong>
+  <div class="actions">
+  <button type="button" class="pill-btn" (click)="copyEmail()">
+    {{ copied ? 'Copied ✓' : 'Copy email' }}
+  </button>
+
+  <a class="pill-btn"
+     href="https://github.com/durgamahicherla"
+     target="_blank"
+     rel="noopener noreferrer">
+    GitHub
+  </a>
+
+  <a class="pill-btn"
+     href="https://www.linkedin.com/in/durga-mahicherla/"
+     target="_blank"
+     rel="noopener noreferrer">
+    LinkedIn
+  </a>
+</div>
+  <a class="pill-btn solid" href="assets/resume.pdf" download>Download resume</a>
+</div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+      <label>Name</label>
+      <input type="text" formControlName="name" placeholder="Durga Mahicherla" />
+      <small class="error" *ngIf="f['name'].touched && f['name'].invalid">Name is required (min 2 characters)</small>
+
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="durgamahicherla@gmail.com" />
+      <small class="error" *ngIf="f['email'].touched && f['email'].invalid">Enter a valid email</small>
+
+      <label>Message</label>
+      <textarea rows="5" formControlName="message" placeholder="Your message"></textarea>
+      <small class="error" *ngIf="f['message'].touched && f['message'].invalid">Message is required (min 10 characters)</small>
+
+      <button type="submit" [disabled]="sending">{{ sending ? 'Sending...' : 'Send Message' }}</button>
+
+      <p class="success" *ngIf="status === 'success'">Message sent. Thank you!</p>
+      <p class="error" *ngIf="status === 'error'">Something went wrong. Please try again or email me directly.</p>
+    </form>
+  </div>
+</section>
